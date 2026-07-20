@@ -27,12 +27,12 @@ result = simulator.simulate(
 
     neutral=neutral,
 
-    simulations=10000
+    simulations=100000
 
 )
 
 print("\n==============================")
-print("MONTE CARLO (10 000 PARTIDOS)")
+print("MONTE CARLO (100 000 PARTIDOS)")
 print("==============================\n")
 
 print(f"{team1} vs {team2}\n")

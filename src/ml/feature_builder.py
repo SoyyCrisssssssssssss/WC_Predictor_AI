@@ -22,7 +22,9 @@ class FeatureBuilder:
         # =========================
         # TRAINING PIPELINE
         # =========================
+        
     def build(self):
+        print("Entró a FeatureBuilder.build()")
 
         features = []
 
@@ -37,6 +39,14 @@ class FeatureBuilder:
             away_elo = self.elo.rating(away)
 
             features.append({
+                "home_gf10": self.history.average_gf(home,10),
+                "away_gf10": self.history.average_gf(away,10),
+
+                "home_ga10": self.history.average_ga(home,10),
+                "away_ga10": self.history.average_ga(away,10),
+
+                "home_form10": self.history.form(home,10),
+                "away_form10": self.history.form(away,10),
 
                 "home_gf5": self.history.average_gf(home,5),
                 "away_gf5": self.history.average_gf(away,5),
@@ -64,6 +74,8 @@ class FeatureBuilder:
                 "gf_diff5": self.history.average_gf(home,5) - self.history.average_gf(away,5),
                 "ga_diff5": self.history.average_ga(home,5) - self.history.average_ga(away,5),
                 "wins_diff5": self.history.wins(home,5) - self.history.wins(away,5),
+                "home_score": row["home_score"],
+                "away_score": row["away_score"],
             })
 
             # update history
@@ -85,8 +97,11 @@ class FeatureBuilder:
                             row["tournament"])
 
         features = pd.DataFrame(features)
+        print("Terminó el for")
 
         features.to_csv(self.data / "features.csv", index=False)
+        print("CSV guardado")
+        print(f"Features creadas: {len(features)}")
 
         return features
 
@@ -99,6 +114,14 @@ class FeatureBuilder:
         away_elo = self.elo.rating(away)
 
         return {
+            "home_gf10": self.history.average_gf(home,10),
+            "away_gf10": self.history.average_gf(away,10),
+
+            "home_ga10": self.history.average_ga(home,10),
+            "away_ga10": self.history.average_ga(away,10),
+
+            "home_form10": self.history.form(home,10),
+            "away_form10": self.history.form(away,10),
 
             "home_gf5": self.history.average_gf(home,5),
             "away_gf5": self.history.average_gf(away,5),

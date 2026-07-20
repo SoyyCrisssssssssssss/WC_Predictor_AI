@@ -19,7 +19,7 @@ class MonteCarloSimulator:
 
         neutral=True,
 
-        simulations=10000
+        simulations=100000
 
     ):
 
